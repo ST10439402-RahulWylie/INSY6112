@@ -1,0 +1,68 @@
+Microsoft Windows [Version 10.0.26200.7171]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\rahul>mongosh
+Current Mongosh Log ID: 6915e1f9e71450de1263b111
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.9
+Using MongoDB:          8.2.1
+Using Mongosh:          2.5.9
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2025-11-13T12:13:11.554+02:00: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use members_st10439402
+switched to db members_st10439402
+members_st10439402> db.members.insertMany([
+...     {
+...         "Member Name": "Debbie",
+...         "Member Surname": "Theart",
+...         "Member DOB": "1980-03-17"
+...     },
+...     {
+...         "Member Name": "Thomas",
+...         "Member Surname": "Duncan",
+...         "Member DOB": "1976-08-12"
+...     }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6915e222e71450de1263b112'),
+    '1': ObjectId('6915e222e71450de1263b113')
+  }
+}
+members_st10439402> db.members.find()
+[
+  {
+    _id: ObjectId('6915e222e71450de1263b112'),
+    'Member Name': 'Debbie',
+    'Member Surname': 'Theart',
+    'Member DOB': '1980-03-17'
+  },
+  {
+    _id: ObjectId('6915e222e71450de1263b113'),
+    'Member Name': 'Thomas',
+    'Member Surname': 'Duncan',
+    'Member DOB': '1976-08-12'
+  }
+]
+members_st10439402> db.members.find({
+...     "Member DOB": { $gt: "1979-01-12" }
+... })
+[
+  {
+    _id: ObjectId('6915e222e71450de1263b112'),
+    'Member Name': 'Debbie',
+    'Member Surname': 'Theart',
+    'Member DOB': '1980-03-17'
+  }
+]
+members_st10439402>
+(To exit, press Ctrl+C again or Ctrl+D or type .exit)
+members_st10439402> exit
+
+C:\Users\rahul>
